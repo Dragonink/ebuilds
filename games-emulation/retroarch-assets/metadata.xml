@@ -7,4 +7,10 @@
 		<bugs-to>https://github.com/libretro/retroarch-assets/issues</bugs-to>
 		<changelog>https://github.com/libretro/retroarch-assets/releases</changelog>
 	</upstream>
+	<use>
+		<flag name="materialui">MaterialUI menu</flag>
+		<flag name="ozone">Ozone menu</flag>
+		<flag name="rgui">RGUI menu</flag>
+		<flag name="xmb">XMB menu</flag>
+	</use>
 </pkgmetadata>
