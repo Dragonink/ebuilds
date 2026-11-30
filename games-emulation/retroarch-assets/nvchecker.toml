@@ -1,0 +1,5 @@
+[retroarch-assets]
+source = "github"
+github = "libretro/retroarch-assets"
+use_latest_release = true
+prefix = "v"
