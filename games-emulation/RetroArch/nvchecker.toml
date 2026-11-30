@@ -1,0 +1,5 @@
+[RetroArch]
+source = "github"
+github = "libretro/RetroArch"
+use_latest_release = true
+prefix = "v"
