@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<longdescription>
+		Fork of <pkg>games-emulation/RetroArch</pkg> from GURU with some changes.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">libretro/RetroArch</remote-id>
+		<bugs-to>https://github.com/libretro/RetroArch/issues</bugs-to>
+		<changelog>https://github.com/libretro/RetroArch/releases</changelog>
+	</upstream>
+</pkgmetadata>
