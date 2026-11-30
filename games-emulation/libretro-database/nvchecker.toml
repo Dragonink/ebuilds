@@ -1,0 +1,5 @@
+[libretro-database]
+source = "github"
+github = "libretro/libretro-database"
+use_latest_release = true
+prefix = "v"
