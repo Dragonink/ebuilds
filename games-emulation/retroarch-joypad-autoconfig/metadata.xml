@@ -7,4 +7,9 @@
 		<bugs-to>https://github.com/libretro/retroarch-joypad-autoconfig/issues</bugs-to>
 		<changelog>https://github.com/libretro/retroarch-joypad-autoconfig/releases</changelog>
 	</upstream>
+	<use>
+		<flag name="hid">Low-level HID (Human Interface Device) support</flag>
+		<flag name="sdl">SDL2 support</flag>
+		<flag name="udev">Udev/Evdev gamepad support</flag>
+	</use>
 </pkgmetadata>
