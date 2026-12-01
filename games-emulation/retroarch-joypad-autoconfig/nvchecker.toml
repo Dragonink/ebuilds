@@ -1,0 +1,5 @@
+[retroarch-joypad-autoconfig]
+source = "github"
+github = "libretro/retroarch-joypad-autoconfig"
+use_latest_release = true
+prefix = "v"
