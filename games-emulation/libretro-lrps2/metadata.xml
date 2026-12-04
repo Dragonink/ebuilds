@@ -5,4 +5,8 @@
 		<remote-id type="github">libretro/parallel-ps2</remote-id>
 		<bugs-to>https://github.com/libretro/parallel-ps2/issues</bugs-to>
 	</upstream>
+	<use>
+		<flag name="opengl">OpenGL support</flag>
+		<flag name="vulkan">Vulkan support</flag>
+	</use>
 </pkgmetadata>
