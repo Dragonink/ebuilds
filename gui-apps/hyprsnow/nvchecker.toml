@@ -1,0 +1,5 @@
+[hyprsnow]
+source = "github"
+github = "spinualexandru/hyprsnow"
+use_latest_release = true
+prefix = "v"
