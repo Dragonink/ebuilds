@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="github">spinualexandru/hyprsnow</remote-id>
+		<bugs-to>https://github.com/spinualexandru/hyprsnow/issues</bugs-to>
+		<changelog>https://github.com/spinualexandru/hyprsnow/releases</changelog>
+	</upstream>
+</pkgmetadata>
