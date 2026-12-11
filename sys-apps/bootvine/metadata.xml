@@ -6,4 +6,8 @@
 		<bugs-to>https://codeberg.org/wvhulle/bootvine/issues</bugs-to>
 		<changelog>https://codeberg.org/wvhulle/bootvine/releases</changelog>
 	</upstream>
+	<use>
+		<flag name="dracut">Install dracut modules</flag>
+		<flag name="openrc">OpenRC support</flag>
+	</use>
 </pkgmetadata>
