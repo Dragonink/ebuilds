@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<upstream>
+		<remote-id type="codeberg">wvhulle/bootvine</remote-id>
+		<bugs-to>https://codeberg.org/wvhulle/bootvine/issues</bugs-to>
+		<changelog>https://codeberg.org/wvhulle/bootvine/releases</changelog>
+	</upstream>
+</pkgmetadata>
