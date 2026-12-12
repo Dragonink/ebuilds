@@ -8,14 +8,16 @@ EAPI=8
 RUST_MIN_VER="1.95"
 CRATES="
 	${PN}@${PV}
-	bootvine-screen@0.2.0
-	bootvine-openrc-link@0.2.0
-	bootvine-systemd-link@0.2.0
+	bootvine-screen@0.4.0
+	bootvine-openrc-link@0.3.0
+	bootvine-systemd-link@0.3.0
 	aho-corasick@1.1.5
 	allocator-api2@0.2.21
+	annotate-snippets@0.12.17
 	anstyle@1.0.14
 	anyhow@1.0.104
 	approx@0.5.1
+	arraydeque@0.5.1
 	async-trait@0.1.92
 	atomic@0.6.1
 	autocfg@1.5.1
@@ -41,6 +43,7 @@ CRATES="
 	const-random-macro@0.1.16
 	const-random@0.1.18
 	convert_case@0.10.0
+	core_detect@1.0.0
 	cpufeatures@0.2.17
 	critical-section@1.2.0
 	crossterm@0.28.1
@@ -64,6 +67,8 @@ CRATES="
 	dlv-list@0.5.2
 	document-features@0.2.12
 	either@1.19.0
+	encoding_rs@0.8.44
+	encoding_rs_io@0.1.8
 	endi@1.1.1
 	equivalent@1.0.3
 	errno@0.3.14
@@ -90,6 +95,7 @@ CRATES="
 	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.3
+	granit-parser@2.1.0
 	hashbrown@0.14.5
 	hashbrown@0.15.5
 	hashbrown@0.17.1
@@ -128,6 +134,7 @@ CRATES="
 	memoffset@0.9.1
 	minimal-lexical@0.2.1
 	mio@1.2.4
+	multiversion_no_op@1.0.0
 	nix@0.29.0
 	nix@0.31.3
 	nom@7.1.3
@@ -190,6 +197,7 @@ CRATES="
 	sdjournal@0.1.15
 	semver@1.0.28
 	ser_nix@0.2.4
+	serde-saphyr@2.0.0
 	serde@1.0.229
 	serde_core@1.0.229
 	serde_derive@1.0.229
@@ -201,6 +209,7 @@ CRATES="
 	signal-hook-mio@0.2.5
 	signal-hook-registry@1.4.8
 	signal-hook@0.3.18
+	simdutf8@0.1.5
 	siphasher@1.0.4
 	slab@0.4.12
 	smallvec@1.16.3
@@ -299,7 +308,8 @@ SRC_URI="
 LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 CC0-1.0 ISC MIT Unicode-3.0 Unicode-DFS-2016 WTFPL-2 ZLIB
+	Apache-2.0 BSD CC0-1.0 ISC MIT Unicode-3.0 Unicode-DFS-2016 WTFPL-2
+	ZLIB
 "
 SLOT="0"
 KEYWORDS="~amd64"
