@@ -8,16 +8,15 @@ EAPI=8
 RUST_MIN_VER="1.95"
 CRATES="
 	${PN}@${PV}
-	bootvine-screen@0.4.0
-	bootvine-openrc-link@0.3.0
-	bootvine-systemd-link@0.3.0
+	bootvine-screen@0.5.0
+	bootvine-service-manager@0.5.0
+	bootvine-openrc@0.4.0
+	bootvine-systemd@0.4.0
 	aho-corasick@1.1.5
 	allocator-api2@0.2.21
-	annotate-snippets@0.12.17
 	anstyle@1.0.14
 	anyhow@1.0.104
 	approx@0.5.1
-	arraydeque@0.5.1
 	async-trait@0.1.92
 	atomic@0.6.1
 	autocfg@1.5.1
@@ -43,7 +42,6 @@ CRATES="
 	const-random-macro@0.1.16
 	const-random@0.1.18
 	convert_case@0.10.0
-	core_detect@1.0.0
 	cpufeatures@0.2.17
 	critical-section@1.2.0
 	crossterm@0.28.1
@@ -67,8 +65,6 @@ CRATES="
 	dlv-list@0.5.2
 	document-features@0.2.12
 	either@1.19.0
-	encoding_rs@0.8.44
-	encoding_rs_io@0.1.8
 	endi@1.1.1
 	equivalent@1.0.3
 	errno@0.3.14
@@ -95,7 +91,6 @@ CRATES="
 	getrandom@0.2.17
 	getrandom@0.3.4
 	getrandom@0.4.3
-	granit-parser@2.1.0
 	hashbrown@0.14.5
 	hashbrown@0.15.5
 	hashbrown@0.17.1
@@ -134,7 +129,7 @@ CRATES="
 	memoffset@0.9.1
 	minimal-lexical@0.2.1
 	mio@1.2.4
-	multiversion_no_op@1.0.0
+	nf-icons@0.1.0
 	nix@0.29.0
 	nix@0.31.3
 	nom@7.1.3
@@ -158,21 +153,27 @@ CRATES="
 	pest_meta@2.9.4
 	petgraph@0.8.3
 	phf@0.11.3
+	phf@0.13.1
 	phf_codegen@0.11.3
+	phf_codegen@0.13.1
 	phf_generator@0.11.3
+	phf_generator@0.13.1
 	phf_macros@0.11.3
 	phf_shared@0.11.3
+	phf_shared@0.13.1
 	pin-project-lite@0.2.17
 	pkg-config@0.3.34
 	portable-atomic-util@0.2.8
 	portable-atomic@1.15.0
 	powerfmt@0.2.1
+	ppv-lite86@0.2.21
 	proc-macro2@1.0.107
 	psm@0.1.24
 	quote@1.0.47
 	r-efi@5.3.0
 	r-efi@6.0.0
 	rand@0.8.8
+	rand_chacha@0.3.1
 	rand_core@0.6.4
 	ratatui-core@0.1.2
 	ratatui-crossterm@0.1.2
@@ -197,10 +198,10 @@ CRATES="
 	sdjournal@0.1.15
 	semver@1.0.28
 	ser_nix@0.2.4
-	serde-saphyr@2.0.0
 	serde@1.0.229
 	serde_core@1.0.229
 	serde_derive@1.0.229
+	serde_json@1.0.157
 	serde_repr@0.1.21
 	serde_spanned@1.1.2
 	sha2@0.10.9
@@ -209,7 +210,6 @@ CRATES="
 	signal-hook-mio@0.2.5
 	signal-hook-registry@1.4.8
 	signal-hook@0.3.18
-	simdutf8@0.1.5
 	siphasher@1.0.4
 	slab@0.4.12
 	smallvec@1.16.3
@@ -253,6 +253,9 @@ CRATES="
 	unicode-segmentation@1.13.3
 	unicode-truncate@2.0.1
 	unicode-width@0.2.2
+	unicode_names2@4.0.0
+	unicode_names2_generator@4.0.0
+	unicode_names2_macros@4.0.0
 	utf8parse@0.2.2
 	uuid@1.28.0
 	valuable@0.1.1
@@ -293,7 +296,10 @@ CRATES="
 	zbus_macros@6.3.0
 	zbus_utils@6.1.0
 	zcheapstr@1.2.0
+	zerocopy-derive@0.8.66
+	zerocopy@0.8.66
 	zeroize@1.9.1
+	zmij@1.0.23
 	zruntime@0.2.3
 "
 
@@ -308,8 +314,7 @@ SRC_URI="
 LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+="
-	Apache-2.0 BSD CC0-1.0 ISC MIT Unicode-3.0 Unicode-DFS-2016 WTFPL-2
-	ZLIB
+	Apache-2.0 CC0-1.0 ISC MIT Unicode-3.0 Unicode-DFS-2016 WTFPL-2 ZLIB
 "
 SLOT="0"
 KEYWORDS="~amd64"
@@ -338,22 +343,12 @@ src_configure() {
 	cargo_src_configure --no-default-features
 }
 
-_bootvine_install() {
-	"$(cargo_target_dir)/bootvine" install \
-		--destdir="${ED}" \
-		--service-manager="${1}" \
-		--initrd="${2:-none}" \
-		--no-enable \
-	|| die
-}
-
 src_install() {
 	cargo_src_install
 
-	if use openrc; then
-		_bootvine_install openrc
-	fi
-	if use systemd; then
-		_bootvine_install systemd "$(usev dracut)"
-	fi
+	"$(cargo_target_dir)/bootvine" install \
+		--destdir="${ED}" \
+		--initrd="$(usex dracut 'dracut' 'none')" \
+		--no-enable \
+	|| die
 }
