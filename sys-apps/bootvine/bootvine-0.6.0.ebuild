@@ -8,10 +8,11 @@ EAPI=8
 RUST_MIN_VER="1.95"
 CRATES="
 	${PN}@${PV}
-	bootvine-screen@0.5.0
-	bootvine-service-manager@0.5.0
-	bootvine-openrc@0.4.0
-	bootvine-systemd@0.4.0
+	bootvine-console@0.1.0
+	bootvine-screen@0.6.0
+	bootvine-service-manager@0.6.0
+	bootvine-openrc@0.5.0
+	bootvine-systemd@0.5.0
 	aho-corasick@1.1.5
 	allocator-api2@0.2.21
 	anstyle@1.0.14
